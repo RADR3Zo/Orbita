@@ -14,7 +14,7 @@ public class FpsLimiterMixin {
     /**
      * Minecraft devuelve 60 en los menús, 10 minimizado y 30/10 si estás inactivo.
      * - "Desbloquear FPS": los menús van al máximo elegido en vez de 60.
-     * - "FPS en segundo plano": minimizado o inactivo se mantiene tu límite normal.
+     * - "FPS en segundo plano": minimizado, inactivo o en otra ventana se mantiene tu límite normal.
      */
     @Inject(method = "getFramerateLimit", at = @At("RETURN"), cancellable = true)
     private void nova$unlock(CallbackInfoReturnable<Integer> cir) {
@@ -22,7 +22,9 @@ public class FpsLimiterMixin {
         int max = Minecraft.getInstance().options.framerateLimit().get();
         if (v == 60 && UnlockFps.on()) {
             cir.setReturnValue(max);
-        } else if ((v == 10 || v == 30) && v < max && BackgroundFps.on()) {
+        } else if (v < max && BackgroundFps.on()
+                && (v == 10 || v == 30 || !Minecraft.getInstance().isWindowActive())) {
+            // Minimizado, inactivo o con otra ventana delante (Alt+Tab): se queda tu límite normal.
             cir.setReturnValue(max);
         }
     }

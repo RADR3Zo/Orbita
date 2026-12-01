@@ -12,7 +12,9 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 /** Configuración persistente del cliente en config/orbita.json. */
@@ -50,6 +52,14 @@ public final class OrbitaConfig {
     public boolean zoomSmoothCamera = true;
     public boolean zoomScroll = true;
     public String cape = "NONE";
+    /** Macros de texto: tecla → mensaje o comando. Se agregan y quitan desde el menú de mods. */
+    public List<Macro> macros = new ArrayList<>();
+
+    public static final class Macro {
+        public String text = "";
+        /** Código de tecla GLFW; -1 = sin tecla. */
+        public int key = -1;
+    }
 
     public static final class ModuleState {
         public boolean enabled;

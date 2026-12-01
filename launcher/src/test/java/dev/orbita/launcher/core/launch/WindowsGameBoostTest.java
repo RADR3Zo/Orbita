@@ -4,6 +4,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class WindowsGameBoostTest {
     private static final String EXE = "C:\\Users\\Jhon\\OneDrive\\Desktop\\Orbita\\Orbita\\runtime\\bin\\javaw.exe";
@@ -19,5 +20,13 @@ class WindowsGameBoostTest {
     void sinValorDevuelveNull() {
         assertNull(WindowsGameBoost.parseRegValue("ERROR: El sistema no pudo hallar la clave o el valor especificado.", EXE));
         assertNull(WindowsGameBoost.parseRegValue(null, EXE));
+    }
+
+    @Test
+    void elScriptLlevaElPidDelJuego() {
+        String s = WindowsGameBoost.boostScript(4242);
+        assertTrue(s.contains("Get-Process -Id 4242"), s);
+        assertTrue(s.contains("NoThrottling(4242)"), s);
+        assertTrue(s.contains("'@\n") || s.contains("'@\r\n"), "el here-string debe cerrar al inicio de línea");
     }
 }

@@ -14,8 +14,8 @@ import java.util.function.Consumer;
  *       no reconocen, así que en portátiles con dos gráficas suele ir en la integrada (pocos FPS). Se guarda la misma
  *       preferencia que pones a mano en <i>Configuración → Pantalla → Gráficos → Alto rendimiento</i>
  *       ({@code HKCU\Software\Microsoft\DirectX\UserGpuPreferences}). No necesita permisos de administrador.</li>
- *   <li><b>Prioridad alta</b>: Windows da menos CPU a las ventanas en segundo plano; con prioridad "por encima de lo
- *       normal" el juego no pierde FPS al cambiar de ventana o al tener el navegador/Discord abiertos.</li>
+ *   <li><b>Prioridad alta</b>: Windows da menos CPU a las ventanas en segundo plano y les pone el "modo de
+ *       eficiencia"; se sube la prioridad y se quita ese modo para que el juego no pierda FPS al cambiar de ventana.</li>
  * </ul>
  */
 public final class WindowsGameBoost {
@@ -71,7 +71,46 @@ public final class WindowsGameBoost {
         return null;
     }
 
-    /** Sube la prioridad del proceso del juego a "por encima de lo normal". */
+    /**
+     * Script de PowerShell que sube la prioridad y apaga la "limitación de energía" (EcoQoS) de Windows para el
+     * proceso: con ella Windows baja la velocidad de las apps que no están en primer plano, y por eso caían los FPS
+     * al cambiar de ventana. Es lo mismo que hace el Administrador de tareas con "Modo de eficiencia: desactivado".
+     */
+    static String boostScript(long pid) {
+        return """
+                $p = Get-Process -Id %d -ErrorAction Stop
+                $p.PriorityClass = 'AboveNormal'
+                Add-Type -TypeDefinition @'
+                using System;
+                using System.Runtime.InteropServices;
+                public static class OrbitaPower {
+                    [StructLayout(LayoutKind.Sequential)]
+                    public struct State { public uint Version; public uint ControlMask; public uint StateMask; }
+                    [DllImport("kernel32.dll", SetLastError = true)]
+                    static extern IntPtr OpenProcess(uint access, bool inherit, int pid);
+                    [DllImport("kernel32.dll", SetLastError = true)]
+                    static extern bool SetProcessInformation(IntPtr process, int infoClass, ref State info, uint size);
+                    [DllImport("kernel32.dll")]
+                    static extern bool CloseHandle(IntPtr handle);
+                    public static bool NoThrottling(int pid) {
+                        IntPtr h = OpenProcess(0x0200, false, pid); // PROCESS_SET_INFORMATION
+                        if (h == IntPtr.Zero) return false;
+                        // ProcessPowerThrottling = 4; EXECUTION_SPEED = 1; StateMask 0 = nunca limitar
+                        State s = new State { Version = 1, ControlMask = 1, StateMask = 0 };
+                        bool ok = SetProcessInformation(h, 4, ref s, (uint) Marshal.SizeOf(typeof(State)));
+                        CloseHandle(h);
+                        return ok;
+                    }
+                }
+                '@
+                if ([OrbitaPower]::NoThrottling(%d)) { 'ok' } else { 'sin-ecoqos' }
+                """.formatted(pid, pid);
+    }
+
+    /**
+     * Prioridad "por encima de lo normal" y sin modo de eficiencia de Windows, para que el juego no pierda FPS
+     * al cambiar de ventana (Alt+Tab, Discord, navegador...).
+     */
     public static void raisePriority(Process game, Consumer<String> log) {
         if (!isWindows()) {
             return;
@@ -82,9 +121,10 @@ public final class WindowsGameBoost {
                 if (!game.isAlive()) {
                     return;
                 }
-                run(List.of("powershell.exe", "-NoProfile", "-NonInteractive", "-Command",
-                        "(Get-Process -Id " + game.pid() + ").PriorityClass = 'AboveNormal'"));
-                log.accept("[Órbita] Prioridad del juego: por encima de lo normal");
+                String out = runScript(boostScript(game.pid())).trim();
+                log.accept(out.endsWith("ok")
+                        ? "[Órbita] Juego en prioridad alta y sin modo de eficiencia de Windows"
+                        : "[Órbita] Prioridad alta aplicada (no se pudo quitar el modo de eficiencia: " + out + ")");
             } catch (IOException e) {
                 log.accept("[Órbita] No se pudo subir la prioridad: " + e.getMessage());
             } catch (InterruptedException e) {
@@ -93,6 +133,27 @@ public final class WindowsGameBoost {
         }, "orbita-priority");
         t.setDaemon(true);
         t.start();
+    }
+
+    /** Ejecuta un script de PowerShell de varias líneas (va codificado con -EncodedCommand, como pide PowerShell). */
+    private static String runScript(String script) throws IOException {
+        String encoded = java.util.Base64.getEncoder().encodeToString(script.getBytes(StandardCharsets.UTF_16LE));
+        Process p = new ProcessBuilder("powershell.exe", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass",
+                "-EncodedCommand", encoded).redirectErrorStream(true).start();
+        String out = new String(p.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
+        try {
+            if (!p.waitFor(30, TimeUnit.SECONDS)) {
+                p.destroyForcibly();
+                throw new IOException("PowerShell tardó demasiado");
+            }
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new IOException("Interrumpido", e);
+        }
+        if (p.exitValue() != 0) {
+            throw new IOException("PowerShell terminó con código " + p.exitValue() + ": " + out.trim());
+        }
+        return out;
     }
 
     private static String run(List<String> cmd) throws IOException {

@@ -390,10 +390,6 @@ public final class Lang {
         a("Unlock FPS", "Desbloquear FPS", "Desbloquear FPS");
         a("Background FPS", "FPS en segundo plano", "FPS em segundo plano");
         a("Text Macros", "Macros de texto", "Macros de texto");
-        for (int i = 1; i <= 6; i++) {
-            a("Macro " + i + " text", "Macro " + i + " · texto (\"/\" = comando)", "Macro " + i + " · texto (\"/\" = comando)");
-            a("Macro " + i + " key", "Macro " + i + " · tecla", "Macro " + i + " · tecla");
-        }
         a("Module List", "Lista de módulos", "Lista de módulos");
         a("Watermark", "Marca Nova", "Marca Nova");
         a("Static", "Fijo", "Fixo");

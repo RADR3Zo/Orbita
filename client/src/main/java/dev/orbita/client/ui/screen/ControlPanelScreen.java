@@ -344,6 +344,10 @@ public class ControlPanelScreen extends Screen {
                 saveNova();
             });
         }
+        if (m instanceof dev.orbita.client.nova.module.TextMacros) {
+            macroOptions();
+            return;
+        }
         boolean saving = m instanceof dev.orbita.client.nova.module.ClientSettings;
         for (dev.orbita.client.nova.core.Setting s : m.settings) {
             if (!s.isVisible()) {
@@ -404,6 +408,66 @@ public class ControlPanelScreen extends Screen {
         if (m instanceof dev.orbita.client.nova.module.Emotes) {
             keyRow("Tecla de emotes", "Abre la rueda de emotes", new String[]{""}, dev.orbita.client.nova.NovaClient.emoteKey);
         }
+    }
+
+    // --------------------------------------------------------------- macros de texto
+
+    /** Macro cuya tecla se está eligiendo (espera la siguiente pulsación), o null. */
+    @Nullable
+    private OrbitaConfig.Macro capturingMacro;
+
+    /** Una fila por macro (texto · tecla · quitar) y al final el botón para agregar otra. */
+    private void macroOptions() {
+        List<OrbitaConfig.Macro> list = OrbitaConfig.get().macros;
+        for (int i = 0; i < list.size(); i++) {
+            macroRow(i + 1, list.get(i));
+        }
+        int y = nextRowY();
+        if (inView(y)) {
+            rowBoxes.add(new int[]{gx, y, gw, 24, rowBoxes.size()});
+            titles.add(list.isEmpty() ? new String[]{"Todavía no tienes macros", "Agrega una y elige su tecla"}
+                    : new String[]{"Otra macro", "Texto con \"/\" al inicio = comando (ej. /home)"});
+            addRenderableWidget(new OrbitaButton(gx + gw - 132, y + 4, 126, 16, Component.literal("+ Agregar macro"), b -> {
+                list.add(new OrbitaConfig.Macro());
+                OrbitaConfig.save();
+                rebuildWidgets();
+            }).noIntro());
+        }
+    }
+
+    private void macroRow(int number, OrbitaConfig.Macro macro) {
+        int y = nextRowY();
+        if (!inView(y)) {
+            return;
+        }
+        rowBoxes.add(new int[]{gx, y, gw, 24, rowBoxes.size()});
+        titles.add(new String[]{"Macro " + number, ""});
+        int removeX = gx + gw - 6 - 52;
+        int keyX = removeX - 4 - 92;
+        int boxX = gx + 72;
+        EditBox box = new EditBox(font, boxX, y + 5, Math.max(40, keyX - 6 - boxX), 14, Component.literal("Macro " + number));
+        box.setMaxLength(256);
+        box.setHint(Component.literal("Mensaje o /comando").withColor(0xFF5F6478));
+        box.setValue(macro.text);
+        box.setResponder(v -> {
+            macro.text = v;
+            OrbitaConfig.save();
+        });
+        addRenderableWidget(box);
+        String label = macro == capturingMacro ? "> Pulsa una tecla <"
+                : macro.key < 0 ? "Sin tecla" : InputConstants.Type.KEYSYM.getOrCreate(macro.key).getDisplayName().getString();
+        addRenderableWidget(new OrbitaButton(keyX, y + 4, 92, 16, Component.literal(label), b -> {
+            capturingMacro = macro;
+            rebuildWidgets();
+        }).selected(macro == capturingMacro).noIntro());
+        addRenderableWidget(new OrbitaButton(removeX, y + 4, 52, 16, Component.literal("Quitar"), b -> {
+            OrbitaConfig.get().macros.remove(macro);
+            if (capturingMacro == macro) {
+                capturingMacro = null;
+            }
+            OrbitaConfig.save();
+            rebuildWidgets();
+        }).noIntro());
     }
 
     /** Guarda y vuelve a armar las filas (algunas opciones aparecen o se ocultan según otras). */
@@ -519,6 +583,17 @@ public class ControlPanelScreen extends Screen {
 
     @Override
     public boolean keyPressed(KeyEvent event) {
+        if (capturingMacro != null) {
+            if (event.key() == InputConstants.KEY_BACKSPACE || event.key() == InputConstants.KEY_DELETE) {
+                capturingMacro.key = -1;
+            } else if (event.key() != InputConstants.KEY_ESCAPE) {
+                capturingMacro.key = event.key();
+            }
+            capturingMacro = null;
+            OrbitaConfig.save();
+            rebuildWidgets();
+            return true;
+        }
         if (capturingNova != null) {
             if (event.key() == InputConstants.KEY_BACKSPACE || event.key() == InputConstants.KEY_DELETE) {
                 capturingNova.code = -1;

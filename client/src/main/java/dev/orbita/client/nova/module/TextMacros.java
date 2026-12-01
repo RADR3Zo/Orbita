@@ -1,46 +1,45 @@
 package dev.orbita.client.nova.module;
 
-import dev.orbita.client.nova.core.Setting;
+import dev.orbita.client.config.OrbitaConfig;
 import org.lwjgl.glfw.GLFW;
+
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
 /**
  * Macros de texto: cada tecla escribe un mensaje o un comando en el chat (por ejemplo "gg" o "/home").
  *
- * <p>Si el texto empieza con "/", se envía como comando. Solo funciona jugando (no con el chat o un menú abierto),
- * y hay una pausa mínima entre mensajes para que el servidor no te expulse por spam.
+ * <p>Las macros se guardan en {@code config/orbita.json} ({@link OrbitaConfig#macros}) y se agregan o quitan
+ * desde su tarjeta en el menú de mods: no hay un número fijo. Si el texto empieza con "/", se envía como comando.
+ * Solo funciona jugando (no con el chat o un menú abierto), y hay una pausa mínima entre mensajes para que el
+ * servidor no te expulse por spam.
  */
 public final class TextMacros extends Module {
-    public static final int SLOTS = 6;
     /** Tiempo mínimo entre dos macros (los servidores expulsan si mandas muchos mensajes seguidos). */
     private static final long COOLDOWN_MS = 1000;
 
-    private final Setting.Str[] texts = new Setting.Str[SLOTS];
-    private final Setting.Key[] keys = new Setting.Key[SLOTS];
-    private final boolean[] wasDown = new boolean[SLOTS];
+    /** Teclas que estaban pulsadas en el tick anterior (para enviar solo al pulsar, no al mantener). */
+    private final Set<Integer> wasDown = new HashSet<>();
     private long lastSent;
 
     public TextMacros() {
         super("Text Macros", "Keys that send a message or command", Category.UTILITY);
         enabled = true;
-        for (int i = 0; i < SLOTS; i++) {
-            texts[i] = add(new Setting.Str("Macro " + (i + 1) + " text", "", 256));
-            keys[i] = add(new Setting.Key("Macro " + (i + 1) + " key", -1));
-        }
+    }
+
+    public static List<OrbitaConfig.Macro> macros() {
+        return OrbitaConfig.get().macros;
     }
 
     @Override
     public String info() {
-        int n = 0;
-        for (int i = 0; i < SLOTS; i++) {
-            if (ready(i)) {
-                n++;
-            }
-        }
+        long n = macros().stream().filter(TextMacros::ready).count();
         return n == 0 ? null : n + (n == 1 ? " macro" : " macros");
     }
 
-    private boolean ready(int i) {
-        return keys[i].code >= 0 && !texts[i].value.isBlank();
+    private static boolean ready(OrbitaConfig.Macro m) {
+        return m.key >= 0 && m.text != null && !m.text.isBlank();
     }
 
     @Override
@@ -49,13 +48,18 @@ public final class TextMacros extends Module {
         // La ventana con el contexto de OpenGL es la del juego (los ticks van en ese mismo hilo).
         long window = GLFW.glfwGetCurrentContext();
         boolean playing = mc.player != null && mc.getConnection() != null && mc.screen == null && window != 0;
-        for (int i = 0; i < SLOTS; i++) {
-            boolean down = playing && ready(i) && GLFW.glfwGetKey(window, keys[i].code) == GLFW.GLFW_PRESS;
-            if (down && !wasDown[i]) {
-                send(texts[i].value.trim());
+        Set<Integer> down = new HashSet<>();
+        for (OrbitaConfig.Macro m : macros()) {
+            if (!playing || !ready(m) || GLFW.glfwGetKey(window, m.key) != GLFW.GLFW_PRESS) {
+                continue;
             }
-            wasDown[i] = down;
+            down.add(m.key);
+            if (!wasDown.contains(m.key)) {
+                send(m.text.trim());
+            }
         }
+        wasDown.clear();
+        wasDown.addAll(down);
     }
 
     private void send(String text) {
