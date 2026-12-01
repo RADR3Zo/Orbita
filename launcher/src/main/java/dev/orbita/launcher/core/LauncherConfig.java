@@ -28,6 +28,10 @@ public final class LauncherConfig {
     public boolean hideWhilePlaying = true;
     /** ZGC generacional (pausas &lt;1 ms) en lugar de G1. */
     public boolean useZgc = true;
+    /** Que Windows use la tarjeta gráfica dedicada (alto rendimiento) para el juego. */
+    public boolean dedicatedGpu = true;
+    /** Prioridad "por encima de lo normal" para el juego (no pierde FPS en segundo plano). */
+    public boolean highPriority = true;
     /** Se instala el pack de rendimiento la primera vez que se juega. */
     public boolean installPerformancePack = true;
     /** Versión del pack de rendimiento ya instalada (para añadir mods nuevos del pack una sola vez). */

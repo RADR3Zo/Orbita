@@ -117,6 +117,8 @@ public final class GameLauncher {
         log.accept("[Órbita] Java: " + javaExecutable());
         log.accept("[Órbita] Versión: " + spec.versionId() + " · RAM: " + cfg.ramMb + " MB · Jugador: " + account.name());
 
+        WindowsGameBoost.preferDedicatedGpu(javaExecutable(), cfg.dedicatedGpu, log);
+
         Process process = new ProcessBuilder(javaExecutable(), "@" + argFile)
                 .directory(gameDir.toFile())
                 .redirectErrorStream(true)
@@ -132,6 +134,9 @@ public final class GameLauncher {
         };
         java.util.concurrent.CompletableFuture.delayedExecutor(10, java.util.concurrent.TimeUnit.SECONDS).execute(deleteArgFile);
         process.onExit().thenRun(deleteArgFile);
+        if (cfg.highPriority) {
+            WindowsGameBoost.raisePriority(process, log);
+        }
 
         Thread reader = new Thread(() -> {
             try (BufferedReader r = process.inputReader(StandardCharsets.UTF_8)) {

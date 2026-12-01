@@ -91,6 +91,8 @@ public final class Lang {
         d("Ground Sigil", "Rotating symbol on the ground", "Símbolo giratorio en el suelo", "Símbolo giratório no chão");
         d("Module List", "Active modules, Vape style (visual only)", "Módulos activos estilo Vape (solo visual)", "Módulos ativos estilo Vape (só visual)");
         d("Watermark", "Nova logo with FPS and time", "Logo de Nova con FPS y hora", "Logo da Nova com FPS e hora");
+        d("Background FPS", "Keeps your FPS when minimized or AFK", "Mantiene tus FPS al minimizar o estar inactivo", "Mantém seus FPS ao minimizar ou ficar inativo");
+        d("Text Macros", "Keys that send a message or command", "Teclas que envían un mensaje o comando al chat", "Teclas que enviam uma mensagem ou comando");
         d("Unlock FPS", "No 60 FPS cap: V-Sync off and unlimited FPS", "Sin tope de 60: V-Sync apagado y FPS sin límite", "Sem limite de 60: V-Sync desligado e FPS ilimitado");
         d("Target HUD", "Info of who you are fighting", "Vida y armadura de con quien peleas", "Vida e armadura de quem você enfrenta");
         d("Target Armor", "Rival armor and durability in numbers", "Armadura del rival y su durabilidad en numeros", "Armadura do alvo e durabilidade em números");
@@ -386,6 +388,12 @@ public final class Lang {
         a("User", "Usuario", "Usuário");
         a("Singleplayer", "Un jugador", "Um jogador");
         a("Unlock FPS", "Desbloquear FPS", "Desbloquear FPS");
+        a("Background FPS", "FPS en segundo plano", "FPS em segundo plano");
+        a("Text Macros", "Macros de texto", "Macros de texto");
+        for (int i = 1; i <= 6; i++) {
+            a("Macro " + i + " text", "Macro " + i + " · texto (\"/\" = comando)", "Macro " + i + " · texto (\"/\" = comando)");
+            a("Macro " + i + " key", "Macro " + i + " · tecla", "Macro " + i + " · tecla");
+        }
         a("Module List", "Lista de módulos", "Lista de módulos");
         a("Watermark", "Marca Nova", "Marca Nova");
         a("Static", "Fijo", "Fixo");

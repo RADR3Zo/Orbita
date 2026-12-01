@@ -468,6 +468,17 @@ public final class ModIcons {
                 line(g, 16, 21, 16, 26);
                 circle(g, 32, 44, 4, true);
             }
+            case "BackgroundFps" -> { // ventana minimizada con flecha
+                rrect(g, 8, 14, 48, 36, 6, false);
+                line(g, 18, 40, 46, 40);
+                line(g, 32, 20, 32, 34);
+                g.fill(poly(26, 30, 38, 30, 32, 36));
+            }
+            case "TextMacros" -> { // bocadillo de chat con tecla
+                rrect(g, 8, 10, 48, 32, 8, false);
+                g.fill(poly(16, 42, 26, 42, 16, 52));
+                text(g, "/T", 18f, 32);
+            }
             case "FpsBoost" -> // rayo
                     g.fill(poly(36, 4, 12, 36, 30, 36, 24, 60, 52, 24, 34, 24, 42, 4));
             case "SmartFps" -> { // velocímetro con A de automático

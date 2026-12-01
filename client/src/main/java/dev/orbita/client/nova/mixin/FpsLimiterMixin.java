@@ -1,6 +1,7 @@
 package dev.orbita.client.nova.mixin;
 
 import com.mojang.blaze3d.platform.FramerateLimitTracker;
+import dev.orbita.client.nova.module.BackgroundFps;
 import dev.orbita.client.nova.module.UnlockFps;
 import net.minecraft.client.Minecraft;
 import org.spongepowered.asm.mixin.Mixin;
@@ -10,10 +11,19 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(FramerateLimitTracker.class)
 public class FpsLimiterMixin {
-    /** En menus Minecraft limita a 60 FPS: con "Desbloquear FPS" se usa el maximo elegido (salvo minimizado o ausente). */
+    /**
+     * Minecraft devuelve 60 en los menús, 10 minimizado y 30/10 si estás inactivo.
+     * - "Desbloquear FPS": los menús van al máximo elegido en vez de 60.
+     * - "FPS en segundo plano": minimizado o inactivo se mantiene tu límite normal.
+     */
     @Inject(method = "getFramerateLimit", at = @At("RETURN"), cancellable = true)
     private void nova$unlock(CallbackInfoReturnable<Integer> cir) {
         int v = cir.getReturnValueI();
-        if (v == 60 && UnlockFps.on()) cir.setReturnValue(Minecraft.getInstance().options.framerateLimit().get());
+        int max = Minecraft.getInstance().options.framerateLimit().get();
+        if (v == 60 && UnlockFps.on()) {
+            cir.setReturnValue(max);
+        } else if ((v == 10 || v == 30) && v < max && BackgroundFps.on()) {
+            cir.setReturnValue(max);
+        }
     }
 }

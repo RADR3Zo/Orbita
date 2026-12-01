@@ -33,6 +33,7 @@ public final class ModuleManager {
         all.add(new VideoBackground());
         // ---- Modo ahorro y FPS ----
         all.add(new UnlockFps());
+        all.add(new BackgroundFps());
         all.add(new FpsBoost());
         all.add(new SmartFps());
         all.add(new LiteMode());
@@ -43,6 +44,8 @@ public final class ModuleManager {
         all.add(new PvpExtras.CritEffects());
         all.add(new PvpExtras.Nametags());
         all.add(new PvpExtras.NameChanger());
+        // ---- Utilidades ----
+        all.add(new TextMacros());
         // ---- Ajustes (modo ahorro) ----
         all.add(new ClientSettings());
         load();

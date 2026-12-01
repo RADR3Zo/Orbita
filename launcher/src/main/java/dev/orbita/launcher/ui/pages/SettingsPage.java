@@ -90,6 +90,20 @@ public final class SettingsPage extends JPanel {
             cfg.useZgc = v;
             cfg.save();
         });
+        OToggle gpu = new OToggle(cfg.dedicatedGpu);
+        gpu.onChange(v -> {
+            cfg.dedicatedGpu = v;
+            cfg.save();
+        });
+        OToggle prio = new OToggle(cfg.highPriority);
+        prio.onChange(v -> {
+            cfg.highPriority = v;
+            cfg.save();
+        });
+        col.add(section("Juego",
+                setting("Usar la tarjeta gráfica dedicada", "Windows tratará a Minecraft como juego de alto rendimiento (NVIDIA/AMD en vez de la gráfica integrada). Se aplica al darle a Jugar.", gpu),
+                setting("Prioridad alta para el juego", "El juego no pierde FPS cuando cambias de ventana o tienes otras apps abiertas.", prio)));
+
         col.add(section("Launcher",
                 setting("Ocultar el launcher mientras juegas", "Vuelve a aparecer al cerrar Minecraft. Oculto no gasta CPU.", hide),
                 setting("Recolector ZGC (menos tirones)", "Pausas de memoria de menos de 1 ms. Desactívalo para usar G1 si notas algo raro.", zgc),

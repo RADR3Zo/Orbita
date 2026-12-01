@@ -284,7 +284,8 @@ final class PanelEntries {
                 java.util.Map.entry("Trail", Items.BLAZE_POWDER), java.util.Map.entry("AuraRings", Items.END_CRYSTAL),
                 java.util.Map.entry("GroundSigil", Items.ENCHANTING_TABLE), java.util.Map.entry("Emotes", Items.PLAYER_HEAD),
                 java.util.Map.entry("SkyModule", Items.SUNFLOWER), java.util.Map.entry("VideoBackground", Items.PAINTING),
-                java.util.Map.entry("UnlockFps", Items.REPEATER), java.util.Map.entry("FpsBoost", Items.REDSTONE),
+                java.util.Map.entry("UnlockFps", Items.REPEATER), java.util.Map.entry("BackgroundFps", Items.CLOCK),
+                java.util.Map.entry("TextMacros", Items.WRITABLE_BOOK), java.util.Map.entry("FpsBoost", Items.REDSTONE),
                 java.util.Map.entry("SmartFps", Items.OBSERVER), java.util.Map.entry("LiteMode", Items.FEATHER),
                 java.util.Map.entry("NoParticles", Items.GUNPOWDER), java.util.Map.entry("NoClouds", Items.WHITE_WOOL),
                 java.util.Map.entry("NoWeather", Items.WATER_BUCKET), java.util.Map.entry("CritEffects", Items.NETHERITE_SWORD),
@@ -325,7 +326,8 @@ final class PanelEntries {
             return switch (module.category) {
                 case COSMETICS -> PanelFilter.COSMETIC;
                 case SKY, EFFECTS, VISUAL -> PanelFilter.VISUAL;
-                case UTILITY -> module instanceof dev.orbita.client.nova.module.PvpExtras.NameChanger ? PanelFilter.VISUAL : PanelFilter.PERF;
+                case UTILITY -> module instanceof dev.orbita.client.nova.module.PvpExtras.NameChanger ? PanelFilter.VISUAL
+                        : module instanceof dev.orbita.client.nova.module.TextMacros ? PanelFilter.MECHANIC : PanelFilter.PERF;
                 default -> PanelFilter.PERF;
             };
         }
