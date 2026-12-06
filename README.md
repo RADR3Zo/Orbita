@@ -1,4 +1,4 @@
-# Órbita 1.6.0
+# Órbita 1.6.1
 
 Cliente de Minecraft con estética espacial: un **launcher para Windows** (Java 21, Swing) más un **mod cliente de Fabric** para Minecraft **1.21.11**.
 
@@ -100,8 +100,8 @@ Loom 1.18 (Minecraft 1.21.11) necesita Java 25 para ejecutar Gradle. El mod se c
 Modo sin interfaz (para pruebas o scripts):
 
 ```powershell
-java -jar orbita-launcher-1.6.0.jar --headless --install-only
-java -jar orbita-launcher-1.6.0.jar --headless --username Steve
+java -jar orbita-launcher-1.6.1.jar --headless --install-only
+java -jar orbita-launcher-1.6.1.jar --headless --username Steve
 ```
 
 Con `-Dorbita.devshots=true` en *Argumentos JVM extra*, el mod recorre sus pantallas, crea un mundo de prueba y guarda capturas en `screenshots/orbita-*.png` (solo para desarrollo).
