@@ -206,6 +206,39 @@ public final class ModManager {
         }
     }
 
+    /** Carpeta de mods del modo "Jugar solo con Órbita": solo Órbita y Fabric API. */
+    public static Path soloDir() {
+        return dev.orbita.launcher.core.GamePaths.root().resolve("mods-solo-orbita");
+    }
+
+    /**
+     * Prepara la carpeta del modo "solo Órbita" copiando el núcleo y Fabric API desde la carpeta de mods normal
+     * (hay que llamar antes a {@link #ensureCore}). Tus otros mods no se tocan: siguen en su carpeta.
+     */
+    public Path prepareSolo(Progress p) throws IOException {
+        Path solo = soloDir();
+        Files.createDirectories(solo);
+        try (Stream<Path> old = Files.list(solo)) {
+            for (Path f : (Iterable<Path>) old::iterator) {
+                if (Files.isRegularFile(f)) {
+                    Files.delete(f); // se vuelve a llenar con las versiones actuales
+                }
+            }
+        }
+        int copied = 0;
+        try (Stream<Path> files = Files.list(dir())) {
+            for (Path f : (Iterable<Path>) files::iterator) {
+                String name = f.getFileName().toString();
+                if (name.equals(CORE_FILE) || (name.startsWith("fabric-api-") && name.endsWith(".jar"))) {
+                    Files.copy(f, solo.resolve(name), StandardCopyOption.REPLACE_EXISTING);
+                    copied++;
+                }
+            }
+        }
+        p.log("[Mods] Modo solo Órbita: " + copied + " mods (Órbita y Fabric API); tus otros mods quedan apagados en esta partida");
+        return solo;
+    }
+
     /** Copia el mod de Órbita incluido en el launcher y garantiza que Fabric API esté instalado y activo. */
     public void ensureCore(Progress p) throws IOException {
         Files.createDirectories(dir());

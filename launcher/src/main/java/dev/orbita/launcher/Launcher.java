@@ -171,6 +171,14 @@ public final class Launcher {
 
     /** Instala lo que falte (Minecraft, Fabric, mods) y arranca el juego. Bloqueante: llamar desde un hilo de trabajo. */
     public Process launch(Progress p) throws IOException {
+        return launch(p, false);
+    }
+
+    /**
+     * @param soloOrbita true = "Jugar solo con Órbita": el juego carga solo Órbita y Fabric API (útil para pasar
+     *                   verificaciones antibot de servidores o para saber si un mod tuyo da problemas)
+     */
+    public Process launch(Progress p, boolean soloOrbita) throws IOException {
         Account acc = account();
         if (acc.isMicrosoft() && acc.expired()) {
             p.status("Renovando la sesión de Microsoft…");
@@ -195,8 +203,10 @@ public final class Launcher {
         }
         fireModsChanged();
 
-        p.status("Iniciando Minecraft…");
-        game = GameLauncher.launch(spec, acc, config, p::log);
+        java.nio.file.Path modsFolder = soloOrbita ? mods.prepareSolo(p) : null;
+
+        p.status(soloOrbita ? "Iniciando Minecraft (solo Órbita)…" : "Iniciando Minecraft…");
+        game = GameLauncher.launch(spec, acc, config, modsFolder, p::log);
         return game;
     }
 

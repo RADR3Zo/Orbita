@@ -65,6 +65,12 @@ public final class GameLauncher {
     }
 
     public static Process launch(LaunchSpec spec, Account account, LauncherConfig cfg, Consumer<String> log) throws IOException {
+        return launch(spec, account, cfg, null, log);
+    }
+
+    /** @param modsFolder carpeta de mods distinta de la normal (modo "solo Órbita"), o null para la de siempre */
+    public static Process launch(LaunchSpec spec, Account account, LauncherConfig cfg, Path modsFolder,
+                                 Consumer<String> log) throws IOException {
         Path gameDir = GamePaths.root();
         Files.createDirectories(GamePaths.natives());
 
@@ -103,6 +109,10 @@ public final class GameLauncher {
             for (String a : cfg.jvmArgs.trim().split("\\s+")) {
                 args.add(a);
             }
+        }
+        if (modsFolder != null) {
+            // Fabric Loader lee los mods de esta carpeta en vez de .orbita\mods (propiedad fabric.modsFolder)
+            args.add("-Dfabric.modsFolder=" + modsFolder.toAbsolutePath());
         }
         args.addAll(resolve(arguments(spec.vanilla(), "jvm"), vars));
         args.addAll(resolve(arguments(spec.fabric(), "jvm"), vars));

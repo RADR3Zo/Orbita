@@ -132,15 +132,22 @@ public final class PlayPage extends JPanel {
             consoleToggle.setText(consoleCard.isVisible() ? "Ocultar consola" : "Mostrar consola");
             revalidate();
         });
+        OButton soloPlay = new OButton("Jugar solo con Órbita", OButton.Kind.GHOST);
+        soloPlay.setFont(Theme.font(Font.PLAIN, 12f));
+        soloPlay.setToolTipText("Abre el juego solo con Órbita y Fabric API, sin tus otros mods. "
+                + "Sirve para pasar la verificación antibot de un servidor o para saber si un mod da problemas.");
+        soloPlay.addActionListener(e -> play(consoleCard, true));
         JPanel toggleRow = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
         toggleRow.setOpaque(false);
         toggleRow.add(consoleToggle);
+        toggleRow.add(Box.createHorizontalStrut(8));
+        toggleRow.add(soloPlay);
         statusCol.add(UiUtil.left(toggleRow));
         bottom.add(statusCol, BorderLayout.CENTER);
 
         play.setFont(Theme.tracked(Font.BOLD, 18f, 0.12f));
         play.setPreferredSize(new Dimension(250, 72));
-        play.addActionListener(e -> play(consoleCard));
+        play.addActionListener(e -> play(consoleCard, false));
         bottom.add(play, BorderLayout.EAST);
         add(bottom, BorderLayout.SOUTH);
 
@@ -245,7 +252,7 @@ public final class PlayPage extends JPanel {
         accountBody.revalidate();
         accountBody.repaint();
     }
-    private void play(Card consoleCard) {
+    private void play(Card consoleCard, boolean soloOrbita) {
         if (launcher.gameRunning()) {
             return;
         }
@@ -261,10 +268,11 @@ public final class PlayPage extends JPanel {
 
         launcher.worker.submit(() -> {
             try {
-                Process game = launcher.launch(progress);
+                Process game = launcher.launch(progress, soloOrbita);
                 UiUtil.ui(() -> {
                     play.setText("EN JUEGO");
-                    status.setText("Minecraft está en ejecución.");
+                    status.setText(soloOrbita ? "Minecraft está en ejecución (solo Órbita, sin tus otros mods)."
+                            : "Minecraft está en ejecución.");
                     bar.setValue(1);
                     if (launcher.config.hideWhilePlaying) {
                         frame.setVisible(false);
