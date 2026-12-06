@@ -15,7 +15,7 @@ public final class ModuleManager {
 
     public ModuleManager() {
         // Solo lo que se trajo de Nova a Órbita (el resto del código de Nova no se usa).
-        // ---- Cosméticos y emotes ----
+        // ---- Cosméticos ----
         all.add(new Wings());
         all.add(new Cape());
         all.add(new Halo());
@@ -27,7 +27,6 @@ public final class ModuleManager {
         all.add(new Trail());
         all.add(new AuraRings());
         all.add(new GroundSigil());
-        all.add(new Emotes());
         // ---- Cielos y video de fondo ----
         all.add(new SkyModule());
         all.add(new VideoBackground());
@@ -69,7 +68,7 @@ public final class ModuleManager {
     public List<Module> in(Category c) {
         List<Module> l = new ArrayList<>();
         if (c == Category.ACTIVE) { // "Activos": lo que esta prendido (como la lista de modulos que habia en el HUD)
-            for (Module m : all) if (m.enabled && !m.alwaysOn && m.category != Category.HUD && m.category != Category.SETTINGS && !(m instanceof Emotes)) l.add(m);
+            for (Module m : all) if (m.enabled && !m.alwaysOn && m.category != Category.HUD && m.category != Category.SETTINGS) l.add(m);
             return l;
         }
         for (Module m : all) if (m.category == c) l.add(m);

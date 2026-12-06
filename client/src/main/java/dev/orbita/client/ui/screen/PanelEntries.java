@@ -282,7 +282,7 @@ final class PanelEntries {
                 java.util.Map.entry("Hat", Items.LEATHER_HELMET), java.util.Map.entry("Bandana", Items.RED_DYE),
                 java.util.Map.entry("Pet", Items.BONE), java.util.Map.entry("Coins", Items.GOLD_INGOT),
                 java.util.Map.entry("Trail", Items.BLAZE_POWDER), java.util.Map.entry("AuraRings", Items.END_CRYSTAL),
-                java.util.Map.entry("GroundSigil", Items.ENCHANTING_TABLE), java.util.Map.entry("Emotes", Items.PLAYER_HEAD),
+                java.util.Map.entry("GroundSigil", Items.ENCHANTING_TABLE),
                 java.util.Map.entry("SkyModule", Items.SUNFLOWER), java.util.Map.entry("VideoBackground", Items.PAINTING),
                 java.util.Map.entry("UnlockFps", Items.REPEATER), java.util.Map.entry("BackgroundFps", Items.CLOCK),
                 java.util.Map.entry("TextMacros", Items.WRITABLE_BOOK), java.util.Map.entry("FpsBoost", Items.REDSTONE),

@@ -24,7 +24,7 @@ import java.util.Map;
 
 /**
  * Iconos propios de cada mod del panel (blancos y suavizados, dibujados una sola vez en una textura de 64 px):
- * "FPS" en letras para FPS, un muñequito para Emotes, un reloj para Reloj, alas para Alas, etc.
+ * "FPS" en letras para FPS, un reloj para Reloj, alas para Alas, etc.
  */
 public final class ModIcons {
     public static final int SIZE = 64;
@@ -423,15 +423,6 @@ public final class ModIcons {
             case "GroundSigil" -> { // sello en el suelo
                 g.draw(new Ellipse2D.Double(4, 22, 56, 26));
                 g.draw(poly(32, 24, 46, 44, 12, 30, 52, 30, 18, 44));
-            }
-            case "Emotes" -> { // muñequito saludando
-                circle(g, 32, 12, 7, true);
-                line(g, 32, 20, 32, 40);
-                line(g, 32, 40, 22, 56);
-                line(g, 32, 40, 42, 56);
-                line(g, 32, 26, 18, 34);
-                line(g, 32, 26, 46, 16);
-                line(g, 46, 16, 48, 6);
             }
             // ---- Nova: visual
             case "SkyModule" -> { // luna y estrellas

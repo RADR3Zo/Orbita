@@ -30,7 +30,7 @@ public final class DevShots {
                 private final String[] keys = {"fps", "cps", "ping", "coords", "direction", "keystrokes", "togglesprint", "potions",
                         "armor", "spotify", "lyrics", "clock", "memory", "server", "speed", "biome", "day", "combo", "reach", "session",
                         "light", "target", "gaps", "zoom", "freelook", "profile", "Wings", "Cape", "Halo", "Crown", "Hat", "Bandana",
-                        "Pet", "Coins", "Trail", "AuraRings", "GroundSigil", "Emotes", "SkyModule", "VideoBackground", "CritEffects",
+                        "Pet", "Coins", "Trail", "AuraRings", "GroundSigil", "SkyModule", "VideoBackground", "CritEffects",
                         "Nametags", "NameChanger", "UnlockFps", "FpsBoost", "SmartFps", "LiteMode", "NoParticles", "NoClouds",
                         "NoWeather", "ClientSettings"};
 

@@ -42,7 +42,6 @@ public final class Lang {
         a("Close the game", "Cerrar el juego", "Fechar o jogo");
         a("Press to enter", "Presiona para entrar", "Pressione para entrar");
         a("Open / close", "Abrir / cerrar", "Abrir / fechar");
-        a("Emotes", "Emotes", "Emotes");
         a("Close", "Cerrar", "Fechar");
         // categorias
         a("HUD", "HUD", "HUD");
@@ -136,7 +135,6 @@ public final class Lang {
         d("Bandana", "Headband with a knot that waves", "Pañuelo en la frente que ondea", "Bandana na testa que balança");
         d("Animations", "Leg walking and arm swing speed (visual)", "Piernas al caminar y velocidad del golpe (visual)", "Pernas ao andar e velocidade do golpe (visual)");
         d("Lite Mode", "Cut animations and details for more FPS", "Recorta animaciones y detalles para más FPS", "Corta animações e detalhes para mais FPS");
-        d("Emote Wheel", "Gestures: wave, dance, spin...", "Gestos: saludar, bailar, girar...", "Gestos: acenar, dançar, girar...");
         d("Client Settings", "Language, theme, background and eco mode", "Idioma, tema, fondo y modo ahorro", "Idioma, tema, fundo e modo economia");
         d("Video Background", "Video behind menus, inventory and sky", "Video detrás de menús, inventario y cielo", "Vídeo atrás de menus, inventário e céu");
         a("Video", "Video", "Vídeo");
@@ -151,12 +149,6 @@ public final class Lang {
         a("Inventory", "Inventario", "Inventário");
         a("Other menus", "Otros menús", "Outros menus");
         a("Video tiles", "Repeticiones del video", "Repetições do vídeo");
-        // emotes
-        a("Wave", "Saludar", "Acenar");
-        a("Dance", "Bailar", "Dançar");
-        a("Spin", "Girar", "Girar");
-        a("Nod", "Asentir", "Acenar com a cabeça");
-        a("Party Jump", "Saltitos", "Pulinhos");
         // ajustes frecuentes
         a("Remove everything", "Quitar todo", "Remover tudo");
         a("Background", "Fondo", "Fundo");
@@ -192,7 +184,6 @@ public final class Lang {
         a("Crown", "Corona", "Coroa");
         a("Aura Rings", "Anillos de aura", "Anéis de aura");
         a("Ground Sigil", "Sello en el suelo", "Selo no chão");
-        a("Emote Wheel", "Rueda de emotes", "Roda de emotes");
         a("Client Settings", "Ajustes del cliente", "Configurações do cliente");
         // ajustes de los modulos y sus opciones
         a("Smooth", "Suave", "Suave");

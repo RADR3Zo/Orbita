@@ -3,7 +3,7 @@ package dev.orbita.client.nova.core;
 import dev.orbita.client.ui.theme.OrbitaTheme;
 
 /**
- * Color de acento de las partes que vienen de Nova (rueda de emotes, avisos...).
+ * Color de acento de las partes que vienen de Nova (avisos, botones...).
  * Usa el mismo acento que el resto de Órbita ({@link OrbitaTheme#ACCENT}) para que todo combine.
  */
 public final class Theme {

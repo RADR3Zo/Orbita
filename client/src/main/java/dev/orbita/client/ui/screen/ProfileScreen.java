@@ -108,7 +108,7 @@ public class ProfileScreen extends Screen {
 
         // Capas
         g.drawString(font, OrbitaFonts.bold("Capas"), panelX + 10, capesY + 8, OrbitaTheme.TEXT, false);
-        Component soon = OrbitaFonts.menu("Alas y emotes: pronto");
+        Component soon = OrbitaFonts.menu("Más cosméticos: pronto");
         g.drawString(font, soon, panelX + PANEL_W - 10 - font.width(soon), capesY + 8, 0xFF5F6478, false);
 
         // Nombre sobre el jugador

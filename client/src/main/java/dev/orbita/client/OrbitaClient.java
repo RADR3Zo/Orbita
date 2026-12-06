@@ -101,7 +101,7 @@ public final class OrbitaClient implements ClientModInitializer {
         spotifyNextKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
                 "key.orbita.spotify_next", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_F9, category));
         SpotifyWatcher.start();
-        // Funciones traídas de Nova (cosméticos, emotes, cielos, video de fondo, modo ahorro y extras de PvP)
+        // Funciones traídas de Nova (cosméticos, cielos, video de fondo, modo ahorro y extras de PvP)
         dev.orbita.client.nova.NovaClient.init(category);
 
         AttackEntityCallback.EVENT.register((player, level, hand, entity, hitResult) -> {

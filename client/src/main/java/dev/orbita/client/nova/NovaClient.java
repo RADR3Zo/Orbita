@@ -13,13 +13,12 @@ import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 import org.lwjgl.glfw.GLFW;
 
 /**
- * Funciones traídas de Nova Client: cosméticos y emotes, cielos y video de fondo, modo ahorro y FPS, y extras
+ * Funciones traídas de Nova Client: cosméticos, cielos y video de fondo, modo ahorro y FPS, y extras
  * visuales de PvP. No es un mod aparte: lo arranca OrbitaClient. Sus opciones están en el panel de mods de Órbita.
  */
 public final class NovaClient {
     public static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger("Órbita/Nova");
     public static ModuleManager modules;
-    public static KeyMapping emoteKey;
     /** No se usan en Órbita (Órbita tiene su propio zoom y panel); existen para el código de Nova que los nombra. */
     public static KeyMapping zoomKey, menuKey;
 
@@ -27,7 +26,6 @@ public final class NovaClient {
     }
 
     public static void init(KeyMapping.Category category) {
-        emoteKey = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.orbita.emotes", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_B, category));
         zoomKey = new KeyMapping("key.orbita.nova_zoom_unused", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, category);
         menuKey = zoomKey;
 
@@ -44,11 +42,6 @@ public final class NovaClient {
         ClientTickEvents.END_CLIENT_TICK.register(c -> {
             if (modules == null) {
                 return;
-            }
-            while (emoteKey.consumeClick()) {
-                if (c.screen == null && c.player != null) {
-                    c.setScreen(new dev.orbita.client.nova.gui.EmoteScreen());
-                }
             }
             modules.tick();
             if (c.level != null) {

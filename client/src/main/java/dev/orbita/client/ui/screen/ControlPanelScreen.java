@@ -405,9 +405,6 @@ public class ControlPanelScreen extends Screen {
                 });
             }
         }
-        if (m instanceof dev.orbita.client.nova.module.Emotes) {
-            keyRow("Tecla de emotes", "Abre la rueda de emotes", new String[]{""}, dev.orbita.client.nova.NovaClient.emoteKey);
-        }
     }
 
     // --------------------------------------------------------------- macros de texto
